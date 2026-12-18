@@ -1,1 +1,1 @@
-{"build": "20261217-81", "note": "Car: smoother engines (the firing thumps blend together instead of a one-cylinder putt-putt) and turbo lag (about half a second before it spools)."}
+{"build": "20261217-82", "note": "Car: the turbo works (it never spooled because of a bug), is based on the revs, and has lag: about half a second, then it builds. Engine thumps blend together instead of a one-cylinder putt-putt."}

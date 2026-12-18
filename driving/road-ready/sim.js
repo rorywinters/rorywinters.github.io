@@ -2907,10 +2907,10 @@ function engBuffer(a, type) {
     for (let i = 0; i < len; i++) {
       const tt = ((i - s0 + len) % len) / sr;                 // time since this thump (wraps round the loop)
       if (P8.clatter) {   // DIESEL MEATIER (Rory, Dec 17, 2026: "could be a little more meatier"): longer, lower, heavier thump under the clatter
-        const env = Math.exp(-tt / 0.009);
+        const env = Math.exp(-tt / 0.024);   // SMOOTHER (Rory: "like one cylinder"): each thump rings longer so they run together
         d[i] += A * env * (1.0 * Math.sin(2 * Math.PI * 62 * tt) + 0.7 * Math.sin(2 * Math.PI * 130 * tt + 1) + 0.4 * Math.sin(2 * Math.PI * 260 * tt + 2) + 0.12 * (Math.random() * 2 - 1));
       } else {
-      const env = Math.exp(-tt / 0.0045);
+      const env = Math.exp(-tt / 0.011);   // SMOOTHER: thumps ring longer and blend
       d[i] += A * env * (0.7 * Math.sin(2 * Math.PI * 95 * tt) + 0.45 * Math.sin(2 * Math.PI * 210 * tt + 1) + 0.25 * Math.sin(2 * Math.PI * 440 * tt + 2) + 0.15 * (Math.random() * 2 - 1));
       }
       if (P8.clatter) d[i] += A * Math.exp(-tt / 0.0012) * (0.5 * Math.sin(2 * Math.PI * 2300 * tt) + 0.35 * (Math.random() * 2 - 1));   // DIESEL: the sharp knock
@@ -2963,10 +2963,13 @@ function engineSound() {
   eng.f.frequency.setTargetAtTime(900 + rpm * 1600 + gas * 400, t, 0.1);
   eng.g.gain.setTargetAtTime(on && !mute ? (0.05 + gas * 0.025 + Math.min(0.02, kmh / 4000)) * ENG.vol / 0.6 : 0, t, 0.15);   // volume slider (60 = normal)
   // TURBO: boost builds over about a second on the gas above 20 km/h, and drops quickly off the gas
-  const want = on && gas && (kmh > 20 || (eng.freeRev || 0) > 1200) ? 1 : 0;   // FREE-REV: revving in Park spools the turbo too eng.boost += (want - eng.boost) * Math.min(1, (want ? 1.2 : 4) * 0.016);
-  eng.tw.frequency.setTargetAtTime(1800 + eng.boost * 2600 + rpm * 400, t, 0.1);
+  const want0 = on && gas && revs > 1600;   // TURBO BY RPM (Rory, Dec 17, 2026: "turbo is based on RPM, not kilometers"): spools on the gas above about 1600 rpm, in any gear or in Park
+  eng.lagT = want0 ? (eng.lagT || 0) + 0.016 : 0;   // TURBO LAG (Rory, Dec 17, 2026): nothing for about half a second, then it spools up over about 2 s
+  const want = want0 && eng.lagT > 0.5 ? Math.min(1, (revs - 1600) / 1400 + 0.35) : 0;   // more revs, more boost
+  eng.boost += (want - eng.boost) * Math.min(1, (want ? 0.6 : 4) * 0.016);   // (fixed: this line had been swallowed by a comment, so the turbo never spooled)
+  eng.tw.frequency.setTargetAtTime(1600 + eng.boost * 2400 + revs * 0.35, t, 0.1);   // the whistle follows the boost and the revs
   eng.twG.gain.setTargetAtTime(on && !mute && ENG.turbo ? eng.boost * 0.012 * ENG.vol / 0.6 : 0, t, 0.1);
-  if (on && !mute && ENG.turbo && eng.gasWas && !gas && (kmh > 30 || (eng.freeRev || 0) > 1800) && eng.boost > 0.5) { try {   // blow-off "pssh": a short burst of filtered noise
+  if (on && !mute && ENG.turbo && eng.gasWas && !gas && revs > 1500 && eng.boost > 0.5) { try {   // blow-off "pssh": a short burst of filtered noise
     const n = a.createBufferSource(), b = a.createBuffer(1, Math.round(a.sampleRate * 0.35), a.sampleRate), d = b.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 2;
     const hp = a.createBiquadFilter(), ng = a.createGain(); hp.type = 'highpass'; hp.frequency.value = 2500; ng.gain.value = 0.05 * ENG.vol / 0.6;
