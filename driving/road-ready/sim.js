@@ -2700,7 +2700,7 @@ const EXIT_NO = { R: 1, S: 2, L: 3 }, ORD = ['', '1st', '2nd', '3rd', '4th'];
 // Build 10 / P7: the points system. Every rule check calls mistake() (fail() is the same thing, for older code).
 const rrTestMode = () => window.RR_TEST_MODE !== undefined ? !!window.RR_TEST_MODE : /[?&]mode=test\b/.test(location.search);   // build curb: the PRACTICE | TEST switch sets RR_TEST_MODE
 const sentence = (t) => t.charAt(0) + t.slice(1).toLowerCase();
-function showMinus() {          // a small red -1 just above the steering wheel for one second
+function showMinus(cost = 1) {          // a small red -1 just above the steering wheel for one second
   let n = document.getElementById('misNote');
   if (!n) { n = document.createElement('div'); n.id = 'misNote';
     n.style.cssText = 'position:fixed;z-index:6;pointer-events:none;transform:translate(-50%,-100%);color:#ff4a4a;font:900 18px/1 system-ui,Arial,sans-serif;text-shadow:0 1px 3px #000,0 0 2px #000;transition:opacity .25s';
@@ -2708,7 +2708,7 @@ function showMinus() {          // a small red -1 just above the steering wheel 
   const w = document.getElementById('wheelWrap'), r = w ? w.getBoundingClientRect() : null;
   n.style.left = (r && r.width ? r.left + r.width / 2 : innerWidth / 2) + 'px';
   n.style.top = (r && r.width ? r.top - 4 : innerHeight - 260) + 'px';
-  n.textContent = '\u22121'; n.style.opacity = '1';
+  n.textContent = '\u2212' + cost; n.style.opacity = '1';
   clearTimeout(showMinus.tm); showMinus.tm = setTimeout(() => { n.style.opacity = '0'; }, 1000);
 }
 function instructorTip(title, why) {   // PRACTICE mode: your driving instructor says why, top-right corner
@@ -2752,17 +2752,20 @@ function mistake(title, why) {
   const serious = isSerious(title), key = title + (serious ? '!' : '');      // build diff: a serious one counts even right after a plain one (speeding)
   if (now - (lastMistake[key] ?? -1e9) < MISTAKE_GAP) return false;
   lastMistake[key] = now;
-  MISTAKES.push({ t: P.t, title, why, where: whereNow(), serious });
+  const cost = serious ? BIG_COST : 1;   // BIG-COST (Rory, Dec 17, 2026: "you should lose more of a point for blowing an intersection"): a serious mistake costs 5
+  MISTAKES.push({ t: P.t, title, why, where: whereNow(), serious, cost });
   if (window.RR_HAPTIC) window.RR_HAPTIC.mistake(title, rrTestMode());   // build tilt: vibration
   showScore();
   // Build 10 feedback: only a small -1 above the wheel, plus the instructor's reason in PRACTICE mode (nothing in TEST mode)
   // build diff: on a Road test a serious mistake is an automatic FAIL, but the drive goes on (the finish card says so)
-  if (!rrTestMode()) { showMinus(); instructorTip(title, serious && roadTest() ? why + ' Serious mistake: on a road test this is an automatic FAIL. You may finish the drive.' : why); alarm(); }   // build curb: TEST mode shows nothing until the finish card
-  if (MISTAKES.length >= MISTAKE_LIMIT) sessionOver();
+  if (!rrTestMode()) { showMinus(cost); instructorTip(title, serious && roadTest() ? why + ' Serious mistake: on a road test this is an automatic FAIL. You may finish the drive.' : why); alarm(); }   // build curb: TEST mode shows nothing until the finish card
+  if (ptsLost() >= MISTAKE_LIMIT) sessionOver();
   return true;
 }
 function fail(title, why) { return mistake(title, why); }     // older code and practicelot.js call fail()
-const pts = () => MISTAKES.length ? '−' + MISTAKES.length : '0';
+const BIG_COST = 5;
+const ptsLost = () => MISTAKES.reduce((s, m) => s + (m.cost || 1), 0);   // BIG-COST: points lost (serious ones count 5)
+const pts = () => MISTAKES.length ? '−' + ptsLost() : '0';
 function showScore() {
   const n = MISTAKES.length;
   $('ptsChip').textContent = 'Points: ' + pts();
@@ -2776,7 +2779,7 @@ function fillList(el) {
     const li = document.createElement('li');
     const head = document.createElement('div'), t = document.createElement('span'), b = document.createElement('b'), w = document.createElement('span');
     t.className = 'mt'; t.textContent = (k + 1) + '. ' + mmss(m.t);
-    b.textContent = m.title; w.className = 'mw'; w.textContent = m.where;
+    b.textContent = m.title + ((m.cost || 1) > 1 ? ' (\u2212' + m.cost + ')' : ''); w.className = 'mw'; w.textContent = m.where;   // BIG-COST
     head.append(t, ' ', b, ' ', w);
     if (m.serious && roadTest()) { const sv = document.createElement('span'); sv.className = 'ser'; sv.textContent = 'SERIOUS (automatic FAIL)'; head.append(' ', sv); }   // build diff
     const p = document.createElement('div'); p.className = 'my'; p.textContent = m.why;
@@ -4179,7 +4182,7 @@ function finish() {
   const n = MISTAKES.length;
   $('doneText').textContent = (SCENARIO === 'curb' ? 'Pulled away from the curb, ' : SCENARIO !== 'stops' ? 'Out of the parking lot, ' : '') + P.stops + ' intersections (four-way stops, a traffic light and ' + (P.rbVis && P.rbVis.size > 1 ? 'two roundabouts' : 'a roundabout') + ') and back to the start' + (P.wrong ? ', ' + P.wrong + ' wrong turn' + (P.wrong > 1 ? 's' : '') : '') + '. Time ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') + '.';
   // P7: the score and the list of mistakes
-  $('doneScore').textContent = n ? 'Finished with ' + n + (n === 1 ? ' mistake' : ' mistakes') + ' (\u2212' + n + (n === 1 ? ' point' : ' points') + ')' : 'Finished with no mistakes (0 points). No rules broken!';
+  $('doneScore').textContent = n ? 'Finished with ' + n + (n === 1 ? ' mistake' : ' mistakes') + ' (\u2212' + ptsLost() + (ptsLost() === 1 ? ' point' : ' points') + ')' : 'Finished with no mistakes (0 points). No rules broken!';
   $('doneScore').classList.toggle('neg', n > 0);
   fillList($('doneList')); $('doneList').hidden = !n;
   levelCard();   // build diff: PASS / FAIL (Road test), difficulty and mode

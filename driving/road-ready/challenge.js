@@ -345,7 +345,7 @@ export function makeChallenge(api) {
     }).join('') + '<tr><th>Total</th><th>' + mmss(CH.total) + '</th><th>' + M.length + '</th></tr>';
     tb.hidden = false;
     const n = M.length;
-    $('doneScore').textContent = n ? 'Finished with ' + n + (n === 1 ? ' mistake' : ' mistakes') + ' (−' + n + (n === 1 ? ' point' : ' points') + '). Practise the segments with red numbers.' : 'Finished with no mistakes (0 points). Road ready!';
+    $('doneScore').textContent = n ? 'Finished with ' + n + (n === 1 ? ' mistake' : ' mistakes') + ' (−' + M.reduce((s, m) => s + (m.cost || 1), 0) + ' points). Practise the segments with red numbers.' : 'Finished with no mistakes (0 points). Road ready!';
     $('doneScore').classList.toggle('neg', n > 0);
     api.fillList($('doneList')); $('doneList').hidden = !n;
     api.levelCard();
