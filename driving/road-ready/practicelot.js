@@ -125,6 +125,24 @@ export function makePracticeLot(api) {
     const m = new THREE.Mesh(g, mat(0xeeeeee)); root.add(m); return m;
   })();
   void lineMesh;
+  // LOT-PAINT (Rory, Dec 17, 2026: "more markings on the parking lot ... it's gray everywhere"): yellow dashed aisle
+  // centre lines, white driving arrows, edge lines along the pylon lane and slalom, and a blinking START arrow.
+  const yelM = mat(0xf2c200), whM = mat(0xf4f4f4), startM = mat(0xffd21a, { emissive: 0x806800 });
+  const strip = (a, b, w, m, y = 0.032) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / L, dz = (b[1] - a[1]) / L, nx = -dz * w / 2, nz = dx * w / 2;
+    return flat([[a[0] + nx, a[1] + nz], [b[0] + nx, b[1] + nz], [b[0] - nx, b[1] - nz], [a[0] - nx, a[1] - nz]], y, m); };
+  const dashed = (a, b, m, on = 3, off = 3, w = 0.14) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    for (let s0 = 0; s0 < L; s0 += on + off) { const t0 = s0 / L, t1 = Math.min(L, s0 + on) / L;
+      strip([a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0], [a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1], w, m); } };
+  const paintArrow = (x, z, ang, m, size = 1) => flat([[0, -0.3], [2.2, -0.3], [2.2, -0.8], [3.6, 0], [2.2, 0.8], [2.2, 0.3], [0, 0.3]]
+    .map(([u, v]) => [x + (u * Math.cos(ang) - v * Math.sin(ang)) * size, z + (u * Math.sin(ang) + v * Math.cos(ang)) * size]), 0.034, m);
+  dashed([-150, 479.5], [-30, 479.5], yelM);                       // aisle 1 centre line
+  dashed([-150, 498.5], [-30, 498.5], yelM);                       // aisle 2 centre line
+  for (let x = -140; x <= -40; x += 25) { paintArrow(x, 481.2, 0, whM); paintArrow(x + 3.6, 477.8, Math.PI, whM); paintArrow(x, 500.2, 0, whM); paintArrow(x + 3.6, 496.8, Math.PI, whM); }
+  strip([-152, 597.3], [-56, 597.3], 0.14, whM); strip([-152, 602.7], [-56, 602.7], 0.14, whM);   // pylon lane edges
+  dashed([-50, 600], [70, 600], yelM, 2, 4);                       // slalom: the line the pylons sit on
+  for (let x = -120; x <= -70; x += 25) paintArrow(x, 600, 0, whM, 0.8);
+  const startArrow = paintArrow(-148.5, 600, 0, startM, 1.6);       // big blinking START arrow into the pylon lane
+
 
   // ---------- pylons ----------
   const coneM = mat(0xff6a00, { roughness: 0.6 }), bandM = mat(0xffffff, { roughness: 0.4 }), baseM = mat(0x222222);
@@ -142,7 +160,7 @@ export function makePracticeLot(api) {
   // lane-keeping corridor: two lines of pylons 3.4 m apart, x -140 to -60, on z = 600
   for (let x = -140; x <= -60; x += 5) { cone(x, 598.3, 'corridor'); cone(x, 601.7, 'corridor'); }
   // slalom
-  const SLALOM = [-40, -25, -10, 5, 20, 35];
+  const SLALOM = [-40, -20, 0, 20, 40, 60];   // SLALOM-WIDE (Rory, Dec 17, 2026: "a little too close together"): 20 m apart, was 15
   for (const x of SLALOM) cone(x, 600, 'slalom');
   // figure 8: two islands of pylons
   const F8 = { c1: [95, 630], c2: [115, 630], r: 10 };
@@ -194,7 +212,7 @@ export function makePracticeLot(api) {
     { name: 'Lane keeping', start: { x: -152, z: 600, h: Math.PI / 2 },
       gates: [[-135, 600], [-100, 600], [-56, 600]].map(p => ({ p, t: 'Lane keeping: drive between the two lines of pylons. Keep the car in the middle.' })) },
     { name: 'Slalom', gates: SLALOM.map((x, i) => ({ p: [x, 600 + (i % 2 ? 3.2 : -3.2)], t: 'Slalom: pass this pylon with it on your ' + (i % 2 ? 'LEFT' : 'RIGHT') + '. Steer smoothly, slow and steady.' }))
-      .concat([{ p: [52, 600], t: 'Slalom done. Straighten up.' }]) },
+      .concat([{ p: [75, 600], t: 'Slalom done. Straighten up.' }]) },
     { name: 'Figure 8', gates: [
       [f8(F8.c1, -Math.PI / 2), 'Figure 8: go to the top of the left circle of pylons.'],
       [X8, 'Curve right around the left circle, to the middle.'],
@@ -405,7 +423,8 @@ export function makePracticeLot(api) {
         c.x += dx * 0.5; c.z += dz * 0.5;
         c.mesh.position.set(c.x, 0.18, c.z);
         c.mesh.rotation.set(0, Math.atan2(dx, dz), 0); c.mesh.rotateX(Math.PI / 2);
-        api.beep(220, 0, 0.12, 0.12, 'triangle');
+        api.beep(220, 0, 0.12, 0.12, 'triangle'); api.beep(160, 0.14, 0.2, 0.14, 'square');   // CONE-HIT (Rory, Dec 17, 2026): a louder double buzz
+        api.msg('PYLON HIT: it got knocked over (-1 point)', 2.5);
         mistake('HIT A PYLON', 'Pylons mark where the car must not go. Slow down, look where you want to go, and steer earlier.');
         if (P.failed) return;
       }
@@ -500,6 +519,9 @@ export function makePracticeLot(api) {
     }
     $('gpsBar').style.width = '0%';
     arrow.position.y = 3.2 + Math.sin(api.now * 3) * 0.3;
+    { const on = Math.floor(api.now * 2.5) % 2 === 0;               // LOT-PAINT: the guide arrow and the START arrow blink
+      arrow.scale.setScalar(1.5); arrow.material.color.setHex(on ? 0xffd21a : 0x3dff6a);
+      startArrow.visible = PL.mode === 'drive' && PL.seg === 0 && PL.gate === 0 && on; }
   };
 
   // ---------- "Practise in the training lot" offer on the fail / done card ----------

@@ -174,6 +174,7 @@ const camera = new THREE.PerspectiveCamera(68, 1, 0.1, 400);
 
 // mirrors (rendered into small viewports, flipped like a real mirror)
 const rearCam = new THREE.PerspectiveCamera(32, 3.6, 0.5, 250);
+const backCam = new THREE.PerspectiveCamera(100, 1.8, 0.15, 120);   // BACKCAM (Rory, Dec 17, 2026): backup camera on the GPS screen while in reverse
 const leftCam = new THREE.PerspectiveCamera(30, 1.6, 0.5, 250);
 const rightCam = new THREE.PerspectiveCamera(30, 1.6, 0.5, 250);
 function flip(cam) {
@@ -3146,7 +3147,7 @@ function stepPlayer(dt) {
   const TL = window.RR_TILT ? window.RR_TILT.step(P, dt, { gravel: SCENARIO === 'country' && crGravel(CRK.ps), auto: P.trans !== 'manual', moto: !!(typeof VEH !== 'undefined' && VEH) }) : null;   // build tilt: tiltdrive.js (also sets P.tilt for the motorcycle)
   if (VEH && VEH.step) {     // build 36 (moto): the vehicle's own physics; looking works the same
     VEH.step(P, dt, { gas: keyGas, brake: keyBrake, clutch: keyClutch, grip: crGrip(), holdOn, rain, tilt: TL && TL.on ? P.tilt : null, sGas: TL ? TL.sGas || 0 : 0, sBrake: TL ? TL.sBrake || 0 : 0 });   // build 36 (moto): tilt = lean / throttle / brake
-    P.yaw += ((P.lookDeg || 0) * Math.PI / 180 - P.yaw) * Math.min(1, dt * 6);
+    P.yaw += ((P.lookDeg || 0) * Math.PI / 180 - P.yaw) * Math.min(1, dt * 10);   // HEADBACK-FAST: head turns faster (was 6)
     return;
   }
   // controls
@@ -3228,7 +3229,7 @@ function stepPlayer(dt) {
   if (P.slipV) { P.x += -Math.cos(P.h) * P.slipV * dt; P.z += Math.sin(P.h) * P.slipV * dt; }   // build feel: gravel side-slip (+ = to the right)
   // looking: smooth turn of the head (±1 = look left/right, ±2 = shoulder check)
   const want = (P.lookDeg || 0) * Math.PI / 180;     // build 21 (Rory): each LOOK tap turns the head 45°, up to 180° each way
-  P.yaw += (want - P.yaw) * Math.min(1, dt * 6);
+  P.yaw += (want - P.yaw) * Math.min(1, dt * 10);   // HEADBACK-FAST: head turns faster (was 6)
 }
 
 // ---------- build feel (Rory, after trying the country road) ----------
@@ -4343,6 +4344,7 @@ function hud() {
   gpsThen();
   if (!(P.node && P.gps && !P.inNode)) $('gpsBar').style.width = '0%';
   rbRowShow();   // RB-ROW
+  if (!backOn() && $('bcBox')) $('bcBox').hidden = true;   // BACKCAM: the backup camera only shows in reverse
   ['rear', 'left', 'right'].forEach(k => mirrorBoxes[k].classList.toggle('chk', now - (mirrorFlash[k] || -9) < 0.7));
   $('lightsBtn').classList.toggle('on', !!P.lights); $('dashLights').classList.toggle('lit', !!P.lights);
   $('beamBtn').textContent = { low: 'LOW BEAMS', high: 'HIGH BEAMS', auto: 'AUTO BEAMS' }[P.beam]; $('beamBtn').classList.toggle('on', P.beam !== 'low');   // P7
@@ -4369,8 +4371,8 @@ function setLook(deg) { P.lookDeg = deg; const m = Math.abs(deg); P.look = Math.
 //   holding an arrow key keeps the head turned until you let go (then it returns after the hold time). AHEAD = instant return.
 //   The checks still count: the glance sets P.chkL / P.chkR at once, and the holds are long enough for P.yaw to pass the rule
 //   thresholds (0.7 rad glance, 1.45 rad shoulder), so P.shLT, P.lookedL, exL / exR etc. see them as before.
-const GLANCE_HOLD = 0.8;     // HEADBACK: seconds a one-tap mirror glance holds before the head returns
-const SHOULDER_HOLD = 1.2;   // HEADBACK: seconds a shoulder check (90° or more) holds before the head returns
+const GLANCE_HOLD = 0.5;     // HEADBACK-FAST (Rory, Dec 17, 2026): quicker snap back, was 0.8 s
+const SHOULDER_HOLD = 0.8;   // HEADBACK-FAST: was 1.2 s
 const DOUBLE_TAP = 0.5;      // HEADBACK: second tap within this many seconds = shoulder check
 const HB = { back: -99, tapT: -99, tapDir: 0, key: '' };   // HEADBACK: return time, last tap, arrow key being held
 function hbArm() { HB.back = now + (Math.abs(P.lookDeg || 0) >= 90 ? SHOULDER_HOLD : GLANCE_HOLD); }   // HEADBACK
@@ -4399,6 +4401,15 @@ function rectOf(el) {
   const r = el.getBoundingClientRect(), v = view.getBoundingClientRect();
   return { x: r.left - v.left, y: v.bottom - r.bottom, w: r.width, h: r.height };
 }
+function bcCopy() {   // BACKCAM: copy the camera picture (drawn under the dash panel) into the canvas on the GPS screen
+  const g = $('gps'), c = $('bcCanvas'), box = $('bcBox'); if (!g || !c || !box) return;
+  const R = g.getBoundingClientRect(); Object.assign(box.style, { left: R.left + 'px', top: R.top + 'px', width: R.width + 'px', height: R.height + 'px' }); box.hidden = false;
+  const r = rectOf(g), pr = renderer.getPixelRatio(), H = view.clientHeight;
+  const w = Math.max(1, Math.round(r.w * pr)), h = Math.max(1, Math.round(r.h * pr));
+  if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+  try { c.getContext('2d').drawImage(renderer.domElement, Math.round(r.x * pr), Math.round((H - r.y - r.h) * pr), w, h, 0, 0, w, h); } catch (e) { /* never stop the sim */ }
+}
+function backOn() { return !VEH && P.gear === 'R'; }   // BACKCAM: the car only (not the motorcycle)
 function renderMirror(cam, el) {
   if (el.hidden) return;
   const r = rectOf(el);
@@ -4482,6 +4493,7 @@ function frame(t) {
   cabin.visible = false;
   if (!overlayOpen()) {     // P7 (QA env #4): no mirror drawing while a panel is open
     renderMirror(rearCam, mirrorBoxes.rear);
+    if (backOn()) { if (backCam.parent !== rig) rig.add(backCam); backCam.position.set(0, 1.0, -CAR_HALF_P + 0.1); backCam.rotation.set(-0.8, 0, 0); renderMirror(backCam, $('gps')); bcCopy(); }   // BACKCAM
     renderMirror(leftCam, mirrorBoxes.left);
     renderMirror(rightCam, mirrorBoxes.right);
     if (PARA.active) PARA.render();          // PARA: Learner top-view helper camera

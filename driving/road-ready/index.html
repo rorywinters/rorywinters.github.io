@@ -382,6 +382,14 @@
   #rbRow span small { font-size: 10px; font-weight: 800; margin-top: 1px; }
   #rbRow span.go { background: #ffd21a; border-color: #fff3b0; color: #10233d; box-shadow: 0 0 10px rgba(255,210,26,.8); }
   @media (max-height: 500px) { #rbRow span { font-size: 17px; min-width: 30px; } #rbRow span small { font-size: 8px; } }
+  /* BACKCAM (Rory, Dec 17, 2026): in reverse a backup camera covers the GPS screen (sim.js draws it and lines it up with the GPS box) */
+  #bcBox { position: fixed; z-index: 6; pointer-events: none; overflow: hidden; border-radius: 10px; border: 2px solid #2a4f80; background: #000; }
+  #bcBox[hidden] { display: none; }
+  #bcBox canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #bcBox b { position: absolute; top: 2px; left: 0; right: 0; text-align: center; font: 800 10px system-ui, sans-serif; color: #fff; text-shadow: 0 1px 2px #000; }
+  #bcBox i { position: absolute; left: 14%; right: 14%; top: 40%; bottom: -2px;
+    border-left: 3px solid #ffd21a; border-right: 3px solid #ffd21a; transform: perspective(120px) rotateX(38deg); transform-origin: bottom;
+    background: linear-gradient(to bottom, transparent 0 46%, #3dff5a 46% 49%, transparent 49% 72%, #ffd21a 72% 75%, transparent 75% 92%, #ff4a3d 92% 95%, transparent 95%); }
 </style>
 <script type="importmap">
 { "imports": { "three": "../../assets/three/three.module.min.js" } }
@@ -551,7 +559,7 @@
 <script type="module" src="sim.js?v=20261204b47"></script>
 <script type="module" src="ghosts.js?v=3"></script>
 <script src="routemap.js?v=9" defer></script>
-<script>window.RR_BUILD = '20261217-50';</script>
+<script>window.RR_BUILD = '20261217-51';</script>
 <script src="buildcheck.js?v=2"></script>
 <script>
 // UI-1: SETTINGS panel (open/close) and tap outside the SCENARIO card to close it. Layout only; sim.js wires the buttons inside.
@@ -583,5 +591,6 @@
 <script src="/assets/simshare.js?v=2" defer></script>
 <script src="/assets/sitehome.js?v=8"></script>
 <script src="/assets/version.js" defer></script>
+<div id="bcBox" hidden><canvas id="bcCanvas"></canvas><b>REAR CAMERA &middot; check around you too</b><i></i></div>
 </body>
 </html>
