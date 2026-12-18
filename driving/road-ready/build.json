@@ -1,1 +1,1 @@
-{"build": "20261217-59", "note": "Car: proportional mouse steering. Parking speeds: a small slide is a big turn; at highway speed the same slide is a small correction."}
+{"build": "20261217-60", "note": "Car: at parking speeds a mouse slide turns the wheel even more (full lock with a short slide)."}

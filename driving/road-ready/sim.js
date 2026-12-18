@@ -4672,7 +4672,7 @@ wheelWrap.addEventListener('pointermove', e => {
   if (!P.dragging) return;
   if (e.pointerType === 'mouse') {   // MOUSE-STEER (Rory, Dec 17, 2026): the mouse can't go below the screen to turn round the hub, so a mouse
     const dx = e.clientX - (P.lastMX ?? e.clientX); P.lastMX = e.clientX;   // steers by sliding left / right: 1 cm or so of mouse = about 90 degrees of wheel
-    const prop = 1 + 1.6 * (1 - Math.min(1, Math.abs(P.v) * 3.6 / 60));   // PROP-STEER (Rory, Dec 17, 2026, "like the new Teslas"): a small slide turns a lot when slow, less at speed
+    const prop = 1 + 2.6 * (1 - Math.min(1, Math.abs(P.v) * 3.6 / 60));   // PROP-STEER (Rory, Dec 17, 2026, "like the new Teslas"): a small slide turns a lot when slow, less at speed
     P.wheel = Math.max(-450, Math.min(450, P.wheel + dx * prop)); return;
   }
   const a = angleAt(e);
