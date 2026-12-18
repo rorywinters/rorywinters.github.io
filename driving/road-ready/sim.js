@@ -132,7 +132,7 @@ const RB_NODES = [RB_NODE, nodeAt(-1, 0)];        // P7b: a second roundabout on
 SIG_NODE.sig = true; RB_NODES.forEach(n => { n.round = true; });
 const nearRb = (x, z) => RB_NODES.reduce((b, n) => Math.hypot(x - n.x, z - n.z) < Math.hypot(x - b.x, z - b.z) ? n : b);   // P7b: the closest roundabout
 // signal cycle (seconds): north-south green, amber, all red, then east-west green, amber, all red
-const SIG = { g: 12, y: 3.5, ar: 1.5, t0: 0 };
+const SIG = { g: 8, y: 3.5, ar: 1.5, t0: 0 };   // LIGHTS-FASTER (Rory, Dec 17, 2026: "if I'm sitting at a light, I don't want to sit for a long time"): green 12 -> 8 s, longest red wait about 13 s instead of 17
 SIG.cyc = 2 * (SIG.g + SIG.y + SIG.ar);
 // roundabout sizes (m from its centre): island, outer edge, the path cars drive, yield line, crosswalk, splitter islands
 const RB = { r0: 6, r1: 12.5, rc: 9.25, yl: 13, cw: 19.5, s0: 12.8, s1: 26, zone: 40, inOff: 0.6, outOff: 0.6, fr: 5 };   // P7b: fr = radius of the flared corners
