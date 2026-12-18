@@ -2892,7 +2892,10 @@ function engineSound() {
     o.type = 'sawtooth'; o2.type = 'sawtooth'; f.type = 'lowpass'; f.frequency.value = 900; f.Q.value = 3;
     am.gain.value = 0.6; lfo.type = 'square'; lfoG.gain.value = 0.4; g.gain.value = 0;
     o.connect(f); o2.connect(f); f.connect(am); am.connect(g); g.connect(a.destination); lfo.connect(lfoG); lfoG.connect(am.gain);
-    o.start(); o2.start(); lfo.start(); eng = { o, o2, f, g, lfo };
+    // TURBO (Rory, Dec 17, 2026: "we should have a little turbo"): a quiet whistle that spools up on the gas, and a short
+    // "pssh" (blow-off) when you let off the gas at speed
+    const tw = a.createOscillator(), twG = a.createGain(); tw.type = 'sine'; twG.gain.value = 0; tw.connect(twG); twG.connect(a.destination); tw.start();
+    o.start(); o2.start(); lfo.start(); eng = { o, o2, f, g, lfo, tw, twG, boost: 0, gasWas: 0 };
   } catch (e) { eng = false; return; } }
   if (!eng) return;
   const on = started && !P.done && !P.failed && !overlayOpen() && !document.hidden;
@@ -2901,7 +2904,18 @@ function engineSound() {
   const t = a.currentTime, fire = 28 + rpm * 90;   // V8: firing note, about 50 Hz at idle
   eng.o.frequency.setTargetAtTime(fire, t, 0.08); eng.o2.frequency.setTargetAtTime(fire * 1.5, t, 0.08); eng.lfo.frequency.setTargetAtTime(fire / 4, t, 0.08);
   eng.f.frequency.setTargetAtTime(700 + rpm * 900 + gas * 300, t, 0.1);
-  eng.g.gain.setTargetAtTime(on ? 0.022 + gas * 0.012 + Math.min(0.012, kmh / 6000) : 0, t, 0.15);   // QUIETER (Dec 17): about 40% of the first version
+  eng.g.gain.setTargetAtTime(on ? 0.022 + gas * 0.012 + Math.min(0.012, kmh / 6000) : 0, t, 0.15);
+  // TURBO: boost builds over about a second on the gas above 20 km/h, and drops quickly off the gas
+  const want = on && gas && kmh > 20 ? 1 : 0; eng.boost += (want - eng.boost) * Math.min(1, (want ? 1.2 : 4) * 0.016);
+  eng.tw.frequency.setTargetAtTime(1800 + eng.boost * 2600 + rpm * 400, t, 0.1);
+  eng.twG.gain.setTargetAtTime(on ? eng.boost * 0.012 : 0, t, 0.1);
+  if (on && eng.gasWas && !gas && kmh > 30 && eng.boost > 0.5) { try {   // blow-off "pssh": a short burst of filtered noise
+    const n = a.createBufferSource(), b = a.createBuffer(1, Math.round(a.sampleRate * 0.35), a.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 2;
+    const hp = a.createBiquadFilter(), ng = a.createGain(); hp.type = 'highpass'; hp.frequency.value = 2500; ng.gain.value = 0.05;
+    n.buffer = b; n.connect(hp); hp.connect(ng); ng.connect(a.destination); n.start();
+  } catch (e) {} }
+  eng.gasWas = gas;   // QUIETER (Dec 17): about 40% of the first version
 }
 // HORN (Rory, Dec 17, 2026: "tap on the middle of the steering wheel"; "a tap is one horn, and if you hold down the horn, it should be
 // the full horn"): the horn sounds for as long as Y or the HORN button is held (a quick tap = a short honk). Wall-clock based, so it
