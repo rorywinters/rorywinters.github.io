@@ -4664,16 +4664,27 @@ const wheelWrap = $('wheelWrap');
 const angleAt = (e) => { const r = wheelWrap.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
 let lastA = 0;
 wheelWrap.addEventListener('pointerdown', e => {
+  P.lastMX = e.clientX;   // MOUSE-STEER
   { const r = wheelWrap.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
     if (Math.hypot(dx, dy) < r.width * 0.22) { horn(); return; } }   // HORN: a tap on the middle (the hub) honks instead of steering
   start(); wheelWrap.setPointerCapture(e.pointerId); P.dragging = true; lastA = angleAt(e); });
 wheelWrap.addEventListener('pointermove', e => {
   if (!P.dragging) return;
+  if (e.pointerType === 'mouse') {   // MOUSE-STEER (Rory, Dec 17, 2026): the mouse can't go below the screen to turn round the hub, so a mouse
+    const dx = e.clientX - (P.lastMX ?? e.clientX); P.lastMX = e.clientX;   // steers by sliding left / right: 1 cm or so of mouse = about 90 degrees of wheel
+    P.wheel = Math.max(-450, Math.min(450, P.wheel + dx * 1.6)); return;
+  }
   const a = angleAt(e);
   let d = a - lastA; if (d > 180) d -= 360; if (d < -180) d += 360;
   lastA = a;
   P.wheel = Math.max(-450, Math.min(450, P.wheel + d));
 });
+// MOUSE-STEER: the mouse scroll wheel also turns the steering wheel (each notch about 25 degrees; Ctrl + scroll still zooms the page)
+window.addEventListener('wheel', e => {
+  if (e.ctrlKey || overlayOpen() || e.target.closest('.over, .card, #scen, #gps, #dashPanel')) return;
+  e.preventDefault(); start();
+  P.wheel = Math.max(-450, Math.min(450, P.wheel + Math.sign(e.deltaY) * 25));
+}, { passive: false });
 const letGo = () => { P.dragging = false; };
 wheelWrap.addEventListener('pointerup', letGo); wheelWrap.addEventListener('pointercancel', letGo);
 
