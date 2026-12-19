@@ -20,7 +20,7 @@
 //  Test hook: window.MX (start, advance, auto, state, press, release, vocab ...).
 // ==========================================================
 import * as THREE from 'three';
-import { buildDirtTrack } from './dirt-track.js?v=10';
+import { buildDirtTrack } from './dirt-track.js?v=11';
 import { makeDirtBike } from './bike.js?v=11';
 import { makeRagdoll } from './ragdoll.js?v=1';
 

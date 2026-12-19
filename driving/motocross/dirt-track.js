@@ -35,7 +35,7 @@ export function buildDirtTrack(THREE, opts = {}) {
   const JUMPLINE = opts.layout === 'jumps';
   // mx-15 (Rory): a second layout, the JUMP LINE: a long straight with 10 tabletops in a row (the same size as the one on the
   // main track, so speeds carry over), a berm, a plain return straight and another berm back to the gate.
-  const JT = { up: 6, top: 10, down: 12, H: 2.0 }, JSTEP = 60, JFIRST = 50, JLEN = 28;   // mx-17: bigger tabletops
+  const JT = { up: 6, top: 10, down: 12, H: 2.0 }, JSTEP = 80, JFIRST = 110, JLEN = 28;   // mx-17: bigger tabletops   // mx-45 (Rory, Dec 18 2026): longer run-ups (was JSTEP 60, JFIRST 50): pinned and still casing the first one
   const OVAL = opts.layout === 'oval';
   // mx-16 (Rory): FLAT TRACK, a flat dirt oval (no berms, no jumps) for practising power slides: lean, inside foot out,
   // back end out, then throttle on hard out of the turn. Left turns, like real flat-track racing.
