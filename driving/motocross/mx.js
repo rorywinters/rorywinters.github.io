@@ -277,7 +277,10 @@ function physStep(dt, inp) {
       const sideKick = Math.sign(rel || s || 1) * Math.min(0.9, 0.12 + turnIn / 40) * Math.min(1, v / 8);
       P.h -= sideKick * dt;      // the tail swings out and the bike turns further INTO the lean (mx-15 fix: was turning the wrong way; h goes down for a right turn)
       P.rearYaw = toward(P.rearYaw || 0, -sideKick * 0.5, 2 * dt);
-      if (Math.abs(rel) > 18 * DEG && P.rearLockT > 0.7) return fall('Locked the back brake in a turn', 'You stomped on the back brake while leaned over: the back wheel locked, skidded sideways and the bike slid out. Brake while the bike is straight up, and squeeze the brakes, don\'t stomp.');
+      // mx-46 (Rory, Dec 18 2026): "coming into the corner hard ... hit the back brake, it kicks the back end out and you make me
+      // crash. On a normal bike that wouldn't make me crash." Dragging the back brake into a turn is a normal motocross move:
+      // the tail steps out and scrubs speed. Only a locked rear held a long time while leaned right over slides the bike out.
+      if (Math.abs(rel) > 40 * DEG && P.rearLockT > 2.0) return fall('Locked the back brake in a turn', 'You stomped on the back brake while leaned over: the back wheel locked, skidded sideways and the bike slid out. Brake while the bike is straight up, and squeeze the brakes, don\'t stomp.');
     } else { P.rearLockT = 0; P.rearYaw = toward(P.rearYaw || 0, 0, 3 * dt); }
     // ---- steering: handlebars at walking speed, lean at speed (Road Ready moto/physics.js)
     const a = smooth(kmh, TUNE.BLEND_LOW, TUNE.BLEND_HIGH);
