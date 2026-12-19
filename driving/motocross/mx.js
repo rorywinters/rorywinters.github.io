@@ -68,7 +68,7 @@ const SURF_NAME = { track: 'hard-packed dirt', berm: 'the berm', pad: 'the pit a
 // ---------- renderer, scene, camera ----------
 const view = $('view');
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.5 : 2));   // mx-47 (Rory, Dec 18 2026): blurry on his desktop: computers draw at full sharpness (up to 2x), phones stay at 1.5x for speed
 view.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xa9cbe8);
