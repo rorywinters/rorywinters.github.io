@@ -11,6 +11,9 @@
   h1 { font-size: 24px; margin: 6px 0 4px; }
   p.sub { margin: 0 0 16px; color: #aab; font-size: 15px; }
   button { font: bold 20px Arial; padding: 14px 18px; border: 0; border-radius: 10px; cursor: pointer; width: 100%; margin: 6px 0; }
+  .check { background: #6a1b9a; color: #fff; }
+  label.relay { display: block; margin: 10px 0; font-size: 16px; color: #ccd; } label.relay input { width: auto; transform: scale(1.4); margin-right: 8px; }
+  #checkResult { font-size: 17px; padding: 12px; border-radius: 10px; background: #1d2330; }
   .host { background: #2e7d32; color: #fff; } .join { background: #1565c0; color: #fff; } .ping { background: #f9a825; color: #000; }
   input { font: bold 28px monospace; letter-spacing: 6px; text-transform: uppercase; width: 100%; box-sizing: border-box; padding: 10px; border-radius: 10px; border: 2px solid #557; text-align: center; }
   #code { font: bold 44px monospace; letter-spacing: 8px; text-align: center; margin: 8px 0; color: #ffd54f; }
@@ -32,6 +35,18 @@
   <div id="pick">
     <button class="host" id="btnHost">This device: START a test</button>
     <button class="join" id="btnJoin">This device: JOIN a test</button>
+    <button class="check" id="btnCheck">CHECK this device's network (one device, no pairing)</button>
+    <label class="relay"><input type="checkbox" id="relayBox"> Relay test: send everything through the PeerJS relay server instead of a direct link</label>
+  </div>
+
+  <div id="checkBox" hidden>
+    <ol>
+      <li id="c1">A. This device's own address on the Wi-Fi</li>
+      <li id="c2">B. Reach Google's address checker (STUN)</li>
+      <li id="c3">C. Router type: does it keep the same outside address?</li>
+      <li id="c4">D. Reach the PeerJS relay server (TURN)</li>
+    </ol>
+    <div id="checkResult"></div>
   </div>
 
   <div id="hostBox" hidden>
@@ -58,11 +73,14 @@
 
 <script src="/assets/qrcode/qrcode.js"></script>
 <script>
-// Script 13 · Two Devices link test (Dec 20, 2026). Uses PeerJS (MIT) and its free cloud broker, like the games.
+// Script 13 · Two Devices link test V2 (Dec 20, 2026): pairing test, relay test, one-device network check. Uses PeerJS (MIT) and its free cloud broker, like the games.
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var URLS = ['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js', 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'];
   var peer = null, conn = null, pings = 0, t0 = Date.now();
+  var RELAY = /[?&]relay=1/.test(location.search);
+  var ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' }];
+  function peerOpts() { var o = { debug: 1, config: { iceServers: ICE } }; if (RELAY) o.config.iceTransportPolicy = 'relay'; return o; }
   function log(m) { $('log').textContent += ((Date.now() - t0) / 1000).toFixed(1) + 's  ' + m + '\n'; }
   function step(n, cls, why) {
     var li = $('s' + n); li.className = cls;
@@ -90,7 +108,7 @@
         st.forEach(function (r) { if (r.type === 'candidate-pair' && r.state === 'succeeded' && (r.nominated || r.selected)) pair = pair || r; if (/candidate$/.test(r.type)) cands[r.id] = r; });
         if (!pair) return;
         var l = cands[pair.localCandidateId] || {}, r = cands[pair.remoteCandidateId] || {};
-        var how = (l.candidateType === 'host' && r.candidateType === 'host') ? 'straight across your Wi-Fi' : 'out through the internet and back';
+        var how = (l.candidateType === 'relay' || r.candidateType === 'relay') ? 'through the relay server' : (l.candidateType === 'host' && r.candidateType === 'host') ? 'straight across your Wi-Fi' : 'out through the internet and back';
         log('link: ' + l.candidateType + ' -> ' + r.candidateType + ' (' + (l.protocol || '') + ')');
         step(3, 'ok', 'Open, ' + how + '.');
       });
@@ -103,7 +121,7 @@
       if (opened) return;
       step(3, 'bad', 'Timed out. The devices found each other but the network blocked the direct link.');
       result(false, 'NO LINK: the network between these devices blocks it (same as "Timed out" in the games).');
-    }, 20000);
+    }, 30000);
     c.on('open', function () {
       opened = true; clearTimeout(tm);
       step(2, 'ok', 'Found.'); step(3, 'ok', 'Open.'); step(4, 'wait', 'Sending…'); linkType();
@@ -135,11 +153,11 @@
     start(); var code = newCode();
     loadPeer(0, function (ok) {
       if (!ok) return fail1('could not load PeerJS');
-      peer = new Peer(hostId(code), { debug: 1 });
+      peer = new Peer(hostId(code), peerOpts());
       peer.on('open', function () {
         step(1, 'ok', 'Reached.'); step(2, 'wait', 'Waiting for the other device to join…');
         $('hostBox').hidden = false; $('code').textContent = code;
-        var url = location.origin + location.pathname + '?join=' + code;
+        var url = location.origin + location.pathname + '?join=' + code + (RELAY ? '&relay=1' : '');
         try { var q = qrcode(0, 'M'); q.addData(url); q.make(); $('qr').innerHTML = q.createImgTag(6, 4); } catch (e) { }
         log('hosting ' + code);
       });
@@ -153,7 +171,7 @@
     $('joinBox').hidden = true; start();
     loadPeer(0, function (ok) {
       if (!ok) return fail1('could not load PeerJS');
-      peer = new Peer({ debug: 1 });
+      peer = new Peer(peerOpts());
       peer.on('open', function () {
         step(1, 'ok', 'Reached.'); step(2, 'wait', 'Looking for code ' + code + '…');
         var c = peer.connect(hostId(code), { reliable: true });
@@ -167,12 +185,62 @@
     });
   }
 
+  // ---------- one-device network check ----------
+  function cstep(n, cls, why) { var li = $('c' + n); li.className = cls; var w = li.querySelector('.why'); if (!w) { w = document.createElement('span'); w.className = 'why'; li.appendChild(w); } w.textContent = why; }
+  function gather(servers, policy, ms) {
+    return new Promise(function (res) {
+      var out = [], pc;
+      try { pc = new RTCPeerConnection({ iceServers: servers, iceTransportPolicy: policy || 'all' }); } catch (e) { return res(out); }
+      pc.createDataChannel('x');
+      pc.onicecandidate = function (e) { if (e.candidate && e.candidate.candidate) out.push(e.candidate.candidate); };
+      pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).catch(function () { });
+      setTimeout(function () { try { pc.close(); } catch (e) { } res(out); }, ms || 5000);
+    });
+  }
+  function parse(c) { var p = c.split(' '); return { ip: p[4], port: p[5], proto: p[2], type: p[7] }; }
+  function check() {
+    $('pick').hidden = true; $('checkBox').hidden = false;
+    for (var i = 1; i <= 4; i++) cstep(i, 'wait', 'Checking…');
+    var r = {};
+    gather([{ urls: 'stun:stun.l.google.com:19302' }], 'all', 5000).then(function (a) {
+      var host = a.map(parse).filter(function (c) { return c.type === 'host'; });
+      var srflx = a.map(parse).filter(function (c) { return c.type === 'srflx'; });
+      a.forEach(function (c) { log('A/B ' + c); });
+      r.host = host.length; r.stun = srflx.length;
+      cstep(1, host.length ? 'ok' : 'bad', host.length ? 'Found.' : 'None found. The browser is hiding it, or a VPN is on.');
+      cstep(2, srflx.length ? 'ok' : 'bad', srflx.length ? 'Reached. Outside address ' + srflx[0].ip + '.' : 'Could not reach it. The network blocks STUN (UDP port 19302), so direct links can\'t open.');
+      return gather([{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }], 'all', 5000);
+    }).then(function (b) {
+      var ports = {}; b.map(parse).filter(function (c) { return c.type === 'srflx' && c.proto.toLowerCase() === 'udp'; }).forEach(function (c) { ports[c.ip + ':' + c.port] = 1; });
+      var n = Object.keys(ports).length; log('C ports ' + Object.keys(ports).join(', '));
+      r.sym = n > 1;
+      if (!r.stun) cstep(3, 'bad', 'Can\'t tell: step B failed.');
+      else if (n > 1) cstep(3, 'bad', 'No: it changes the outside address for each server (a "strict" router). Direct links between two devices behind it usually fail.');
+      else cstep(3, 'ok', 'Yes: it keeps the same outside address ("friendly" router). Direct links normally work.');
+      return gather(ICE.slice(1), 'relay', 8000);
+    }).then(function (c) {
+      c.forEach(function (x) { log('D ' + x); });
+      r.turn = c.length;
+      cstep(4, c.length ? 'ok' : 'bad', c.length ? 'Reached. Games could send through it when a direct link is blocked.' : 'Could not reach it. The network blocks the relay too (port 3478), or the free server is down.');
+      var t;
+      if (r.stun && !r.sym) t = 'This device\'s network looks fine for direct links. Run this check on the other device too. If both look fine, the Wi-Fi is likely blocking devices from talking to each other (client isolation).';
+      else if (r.turn) t = 'Direct links are likely blocked here, but the relay works. Try the pairing test again with the Relay test box ticked on BOTH devices.';
+      else t = 'This network blocks both direct links and the relay. Two Devices games can\'t work on it. Try a phone hotspot.';
+      $('checkResult').textContent = t;
+    });
+  }
+  $('btnCheck').onclick = check;
+  $('relayBox').checked = RELAY;
+  $('relayBox').onchange = function () { var u = location.pathname + (this.checked ? '?relay=1' : ''); history.replaceState(null, '', u); RELAY = this.checked; };
+  if (RELAY) log('RELAY MODE: everything goes through the relay server');
+
   $('btnHost').onclick = host;
   $('btnJoin').onclick = function () { $('pick').hidden = true; $('joinBox').hidden = false; $('joinCode').focus(); };
   $('btnGo').onclick = function () { join($('joinCode').value); };
   $('joinCode').onkeydown = function (e) { if (e.key === 'Enter') join(this.value); };
   var m = /[?&]join=([A-Za-z0-9]{6})/.exec(location.search);
-  if (m) { $('pick').hidden = true; join(m[1]); }
+  if (/[?&]check=1/.test(location.search)) check();
+  else if (m) { $('pick').hidden = true; join(m[1]); }
   log('browser: ' + navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 120));
 })();
 </script>
