@@ -36,6 +36,7 @@
     <button class="host" id="btnHost">This device: START a test</button>
     <button class="join" id="btnJoin">This device: JOIN a test</button>
     <button class="check" id="btnCheck">CHECK this device's network (one device, no pairing)</button>
+    <label class="relay"><input type="checkbox" id="localBox"> Local Wi-Fi only: share only the devices' local Wi-Fi addresses (192.168…), never the public internet address</label>
     <label class="relay"><input type="checkbox" id="relayBox"> Relay test: send everything through the PeerJS relay server instead of a direct link</label>
   </div>
 
@@ -73,14 +74,17 @@
 
 <script src="/assets/qrcode/qrcode.js"></script>
 <script>
-// Script 13 · Two Devices link test V2 (Dec 20, 2026): pairing test, relay test, one-device network check. Uses PeerJS (MIT) and its free cloud broker, like the games.
+// Script 13 · Two Devices link test V3 (Dec 20, 2026): pairing test, local Wi-Fi only test, relay test, one-device network check. Uses PeerJS (MIT) and its free cloud broker, like the games.
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var URLS = ['https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js', 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'];
   var peer = null, conn = null, pings = 0, t0 = Date.now();
-  var RELAY = /[?&]relay=1/.test(location.search);
+  var RELAY = /[?&]relay=1/.test(location.search), LOCAL = /[?&]local=1/.test(location.search);
   var ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' }];
-  function peerOpts() { var o = { debug: 1, config: { iceServers: ICE } }; if (RELAY) o.config.iceTransportPolicy = 'relay'; return o; }
+  function peerOpts() { var o = { debug: 1, config: { iceServers: ICE } }; if (RELAY) o.config.iceTransportPolicy = 'relay';
+    if (LOCAL) o.config.iceServers = [];   // no STUN, no TURN: only local Wi-Fi addresses are offered
+    return o; }
+  function modeQ() { return RELAY ? '&relay=1' : LOCAL ? '&local=1' : ''; }
   function log(m) { $('log').textContent += ((Date.now() - t0) / 1000).toFixed(1) + 's  ' + m + '\n'; }
   function step(n, cls, why) {
     var li = $('s' + n); li.className = cls;
@@ -119,7 +123,7 @@
     var opened = false;
     var tm = setTimeout(function () {
       if (opened) return;
-      step(3, 'bad', 'Timed out. The devices found each other but the network blocked the direct link.');
+      step(3, 'bad', LOCAL ? 'Timed out on the local Wi-Fi. The router is stopping devices on it from talking to each other (client isolation), or they are on different networks.' : 'Timed out. The devices found each other but the network blocked the direct link.');
       result(false, 'NO LINK: the network between these devices blocks it (same as "Timed out" in the games).');
     }, 30000);
     c.on('open', function () {
@@ -157,7 +161,7 @@
       peer.on('open', function () {
         step(1, 'ok', 'Reached.'); step(2, 'wait', 'Waiting for the other device to join…');
         $('hostBox').hidden = false; $('code').textContent = code;
-        var url = location.origin + location.pathname + '?join=' + code + (RELAY ? '&relay=1' : '');
+        var url = location.origin + location.pathname + '?join=' + code + modeQ();
         try { var q = qrcode(0, 'M'); q.addData(url); q.make(); $('qr').innerHTML = q.createImgTag(6, 4); } catch (e) { }
         log('hosting ' + code);
       });
@@ -230,9 +234,12 @@
     });
   }
   $('btnCheck').onclick = check;
-  $('relayBox').checked = RELAY;
-  $('relayBox').onchange = function () { var u = location.pathname + (this.checked ? '?relay=1' : ''); history.replaceState(null, '', u); RELAY = this.checked; };
+  $('relayBox').checked = RELAY; $('localBox').checked = LOCAL && !RELAY;
+  function setMode() { RELAY = $('relayBox').checked; LOCAL = $('localBox').checked; history.replaceState(null, '', location.pathname + (RELAY ? '?relay=1' : LOCAL ? '?local=1' : '')); }
+  $('relayBox').onchange = function () { if (this.checked) $('localBox').checked = false; setMode(); };
+  $('localBox').onchange = function () { if (this.checked) $('relayBox').checked = false; setMode(); };
   if (RELAY) log('RELAY MODE: everything goes through the relay server');
+  if (LOCAL) log('LOCAL WI-FI MODE: only local addresses shared');
 
   $('btnHost').onclick = host;
   $('btnJoin').onclick = function () { $('pick').hidden = true; $('joinBox').hidden = false; $('joinCode').focus(); };
